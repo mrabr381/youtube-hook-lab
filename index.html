@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hook Lab — YouTube Opening Audit</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1115;color:#e8eaf0}
+header{padding:20px 16px 8px;max-width:1100px;margin:auto}h1{margin:0;font-size:26px}.sub{color:#9aa3b2;margin:6px 0 0}
+main{max-width:1100px;margin:auto;padding:12px 16px 40px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.card{background:#171b22;border:1px solid #262c38;border-radius:12px;padding:16px;min-width:0}
+label{display:block;font-size:13px;color:#9aa3b2;margin:12px 0 4px}label:first-child{margin-top:0}
+input,textarea{width:100%;background:#0f1115;border:1px solid #2b3242;border-radius:8px;color:#e8eaf0;padding:9px;font:inherit;font-size:14px}
+textarea{min-height:150px;resize:vertical}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{background:#e5484d;border:0;color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;cursor:pointer}
+button.ghost{background:#232936;color:#e8eaf0}.hint{font-size:12px;color:#9aa3b2;margin-top:8px}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;text-transform:uppercase}
+.pass{background:#173d26;color:#5fd68a}.warn{background:#4a3a12;color:#f2c14e}.fail{background:#4a1719;color:#ff8589}
+.check{border:1px solid #262c38;border-radius:10px;padding:12px;margin-bottom:10px}.check h3{margin:0 0 6px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ev{background:#0f1115;border-left:3px solid #e5484d;padding:8px 10px;margin:8px 0;font-size:13px;color:#cfd6e4;overflow-wrap:anywhere}
+.ts{color:#f2c14e;font-weight:700}.summary{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.rw{border:1px dashed #2b3242;border-radius:10px;padding:12px;margin-bottom:10px}.rw p{margin:6px 0;font-size:14px;line-height:1.5}
+ul{margin:6px 0;padding-left:20px}li{margin:4px 0}h2{font-size:17px;margin:0 0 10px}
+</style></head><body>
+<header><h1>🔬 Hook Lab</h1><p class="sub">Audit your first 30–60 seconds against your title + thumbnail promise. Diagnostic rubric only — flags risk, never predicts audience behaviour. Runs fully in your browser.</p></header>
+<main>
+<section class="card">
+<h2>Your packaging + opening</h2>
+<label>Video title</label><input id="title">
+<label>Thumbnail text</label><input id="thumb">
+<label>Opening transcript (first ~30–60s; plain text or [mm:ss] lines)</label><textarea id="opening"></textarea>
+<label>Promised payoff (optional — what the video delivers)</label><input id="payoff" placeholder="e.g. The key on the floor was planted after the door was sealed.">
+<div class="row"><button id="auditBtn">Audit opening</button><button class="ghost" id="weakBtn">Weak sample</button><button class="ghost" id="strongBtn">Strong sample</button></div>
+<p class="hint">Plain text timing is estimated at 150 words/minute. Timestamped lines like <code>[0:12] …</code> are honoured. Rewrites only reorder your own sentences — no new facts are invented.</p>
+</section>
+<section class="card"><h2>Opening scorecard</h2><div id="out"></div></section>
+</main>
+<script src="hook.js"></script><script src="app.js"></script>
+</body></html>

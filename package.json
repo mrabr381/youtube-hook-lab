@@ -1,0 +1,1 @@
+{"description":"Diagnostic audit of a YouTube video opening against its title/thumbnail promise","license":"MIT","name":"youtube-hook-lab","scripts":{"test":"node --test tests/*.test.js"},"version":"1.0.0"}
